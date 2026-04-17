@@ -1,0 +1,500 @@
+/* ==========================================
+   VARIÁVEIS GLOBAIS E RESET
+========================================== */
+:root {
+    /* Cores Oficiais da Amazon */
+    --amazon-dark: #131921;
+    --amazon-light-dark: #232f3e;
+    --amazon-orange: #febd69;
+    --amazon-orange-hover: #f3a847;
+    --amazon-blue-link: #007185;
+    --amazon-blue-link-hover: #c45500;
+    --amazon-bg: #eaeded;
+    --amazon-text-dark: #0f1111;
+    --amazon-text-light: #ffffff;
+    --amazon-border: #cccccc;
+    --focus-orange: #e77600;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Amazon Ember", Arial, sans-serif;
+}
+
+body {
+    background-color: var(--amazon-bg);
+    color: var(--amazon-text-dark);
+    font-size: 14px;
+}
+
+a { text-decoration: none; }
+ul { list-style: none; }
+
+/* ==========================================
+   CABEÇALHO (NAVBAR)
+========================================== */
+#navbar-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 1000px; /* Evita quebra do layout em telas muito pequenas (comportamento desktop) */
+}
+
+/* Efeito clássico de hover da Amazon */
+.nav-loc, .nav-tools-link, .nav-left a, .nav-xshop li a {
+    border: 1px solid transparent;
+    padding: 5px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.nav-loc:hover, .nav-tools-link:hover, .nav-left a:hover, .nav-xshop li a:hover {
+    border: 1px solid var(--amazon-text-light);
+}
+
+/* Faixa Escura Superior (Belt) */
+.nav-belt {
+    background-color: var(--amazon-dark);
+    color: var(--amazon-text-light);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 15px;
+}
+
+/* Nav Left (Logo e Localização) */
+.nav-left { display: flex; align-items: center; }
+
+.nav-logo-link {
+    display: flex;
+    align-items: flex-start;
+    padding-top: 5px;
+}
+
+/* Simulando a logo via background/tamanho para não depender de imagem externa quebrando */
+.nav-logo-base {
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 97px;
+    height: 30px;
+    display: block;
+    filter: invert(1); /* Deixa a logo branca */
+    margin-top: 5px;
+}
+
+.nav-logo-locale {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+#nav-global-location-popover-link {
+    display: flex;
+    align-items: flex-end;
+    color: white;
+}
+
+.nav-icon-location i {
+    font-size: 18px;
+    margin-right: 5px;
+    margin-bottom: 2px;
+}
+
+.nav-packard-glow {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.nav-line-1 { font-size: 12px; color: #ccc; line-height: 14px; }
+.nav-line-2 { font-size: 14px; font-weight: 700; line-height: 15px; }
+
+/* Nav Fill (Barra de Pesquisa) */
+.nav-fill { flex-grow: 1; }
+
+#nav-search-bar {
+    display: flex;
+    height: 40px;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: white;
+}
+
+#nav-search-bar:focus-within {
+    box-shadow: 0 0 0 2px var(--focus-orange);
+}
+
+.nav-left-search { position: relative; }
+
+.nav-search-facade {
+    background-color: #f3f3f3;
+    color: #555;
+    padding: 0 10px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    border-right: 1px solid #cdcdcd;
+    cursor: pointer;
+}
+
+.nav-search-facade:hover { background-color: #dadada; }
+.nav-search-facade i { margin-left: 5px; font-size: 10px;}
+
+.nav-search-dropdown {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0; /* Esconde o select real mas mantém ele clicável */
+    cursor: pointer;
+}
+
+.nav-fill-search { flex-grow: 1; }
+#twotabsearchtextbox {
+    width: 100%;
+    height: 100%;
+    border: none;
+    padding: 0 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+.nav-right-search { width: 45px; }
+.nav-search-submit {
+    width: 100%;
+    height: 100%;
+    background-color: var(--amazon-orange);
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #333;
+}
+.nav-search-submit:hover { background-color: var(--amazon-orange-hover); }
+
+/* Nav Right (Conta e Carrinho) */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-tools-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+}
+
+#nav-cart {
+    flex-direction: row;
+    align-items: flex-end;
+    padding-bottom: 8px;
+}
+
+#nav-cart-count-container { position: relative; }
+.nav-cart-icon { font-size: 30px; }
+.nav-cart-count {
+    position: absolute;
+    top: -2px;
+    left: 13px;
+    color: var(--amazon-orange);
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* Faixa Inferior (Subnav Main) */
+.nav-main {
+    background-color: var(--amazon-light-dark);
+    height: 39px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+}
+
+#nav-hamburger-menu {
+    display: flex;
+    align-items: center;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    gap: 5px;
+}
+
+.nav-xshop {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-left: 10px;
+}
+
+.nav-xshop a {
+    color: white;
+    font-size: 14px;
+}
+
+/* ==========================================
+   CONTEÚDO PRINCIPAL (MAIN)
+========================================== */
+#a-page {
+    max-width: 1500px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Hero Section */
+.hero-carousel-viewport {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    /* Efeito de fade clássico da Amazon no rodapé do banner */
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* Mensagem de Alerta (Location Layout) */
+.gw-layout-message {
+    position: absolute;
+    top: 250px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 5;
+}
+
+.a-alert-info {
+    background-color: #f5f6f6;
+    border: 1px solid #e3e6e6;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 14px;
+    width: 95%;
+    max-width: 1460px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.a-alert-info a { color: var(--amazon-blue-link); }
+.a-alert-info a:hover { color: var(--amazon-blue-link-hover); text-decoration: underline; }
+
+/* Grid de Produtos (Subindo no Hero) */
+.gw-layout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+    margin-top: -300px; /* Isso faz os cards subirem e sobreporem a imagem Hero! */
+}
+
+.a-cardui {
+    background-color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 420px;
+}
+
+.a-cardui h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    line-height: 27px;
+}
+
+.card-image-container { flex-grow: 1; }
+.card-image-container img {
+    width: 100%;
+    height: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+/* Layout de Quadros (4 Imagens) */
+.quad-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    flex-grow: 1;
+}
+
+.quad-item {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.quad-item img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    margin-bottom: 5px;
+}
+
+.quad-item span { font-size: 12px; }
+
+.card-link { margin-top: auto; padding-top: 15px; }
+.card-link a {
+    color: var(--amazon-blue-link);
+    font-size: 13px;
+    font-weight: 600;
+}
+.card-link a:hover { color: var(--amazon-blue-link-hover); text-decoration: underline; }
+
+/* Carrossel de Ofertas (Horizontal Scroll) */
+.gw-carousel-layout {
+    background-color: white;
+    margin: 20px;
+    padding: 20px;
+}
+
+.carousel-header {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+.carousel-header h2 { font-size: 21px; }
+.carousel-header a { color: var(--amazon-blue-link); font-size: 14px; font-weight: 600; }
+
+.carousel-products {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.carousel-products::-webkit-scrollbar { height: 8px; }
+.carousel-products::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+
+.carousel-item img {
+    height: 200px;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.badge-deal {
+    background-color: #cc0c39;
+    color: white;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 2px;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+/* ==========================================
+   MENU LATERAL (OFF-CANVAS)
+========================================== */
+#hmenu-background {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+}
+
+#nav-hmenu-container {
+    position: fixed;
+    top: 0; left: -365px; width: 365px; height: 100%;
+    background: white;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    overflow-y: auto;
+}
+
+.hmenu-active #hmenu-background { opacity: 1; visibility: visible; }
+.hmenu-active #nav-hmenu-container { left: 0; }
+
+.hmenu-header {
+    background-color: var(--amazon-light-dark);
+    color: white;
+    padding: 15px 35px;
+    font-size: 19px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hmenu-customer-profile { display: flex; align-items: center; gap: 10px; }
+.hmenu-customer-profile i { font-size: 24px; }
+
+#hmenu-close-btn {
+    position: absolute;
+    left: 375px; top: 15px;
+    background: transparent;
+    border: none; color: white;
+    font-size: 30px; cursor: pointer;
+    display: none;
+}
+.hmenu-active #hmenu-close-btn { display: block; }
+
+.hmenu-content { padding: 10px 0; }
+.hmenu-item {
+    display: block;
+    padding: 13px 35px;
+    color: var(--amazon-text-dark);
+    font-size: 14px;
+}
+a.hmenu-item:hover { background-color: #eaeded; }
+.hmenu-title { font-weight: 700; font-size: 18px; padding-top: 15px; padding-bottom: 5px; }
+.hmenu-flex { display: flex; justify-content: space-between; align-items: center; }
+.hmenu-separator { border-bottom: 1px solid #d5d9d9; margin: 5px 0; }
+
+/* ==========================================
+   RODAPÉ (FOOTER)
+========================================== */
+.navFooter { margin-top: 40px; }
+
+.navFooterBackToTop {
+    background-color: #37475a;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    cursor: pointer;
+}
+.navFooterBackToTop:hover { background-color: #485769; }
+
+.navFooterVerticalColumn {
+    background-color: var(--amazon-light-dark);
+    color: white;
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+.navFooterVerticalRow {
+    display: flex;
+    gap: 80px;
+    max-width: 1000px;
+}
+
+.navFooterColHead { font-size: 16px; margin-bottom: 10px; font-weight: 700; }
+.navFooterLinkCol ul li { margin-bottom: 10px; }
+.navFooterLinkCol a { color: #ddd; font-size: 14px; }
+.navFooterLinkCol a:hover { text-decoration: underline; color: white; }
+
+.navFooterLine {
+    background-color: var(--amazon-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.navFooterCopyrightText { color: #ddd; font-size: 12px; margin-top: 5px; }
+.navFooterCopyright ul { display: flex; gap: 15px; margin-bottom: 5px; }
+.navFooterCopyright a { color: #ddd; font-size: 12px; }
+.navFooterCopyright a:hover { text-decoration: underline; }
